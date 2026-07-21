@@ -1,0 +1,143 @@
+/* ==========================================================================
+   SENA WORKSPACE — agenda.css
+   Estilos específicos de agenda.html (formulário de compromisso e
+   listas de próximos/realizados)
+   ========================================================================== */
+
+/* ------------------------------ FORM DE EVENTO ---------------------------- */
+.event-form{
+  display: grid;
+  grid-template-columns: 1.5fr 1fr .8fr 1fr auto;
+  gap: .8rem;
+  align-items: center;
+}
+.event-form input,
+.event-form select{
+  height: 44px;
+  padding: 0 .9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: .88rem;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.event-form input:focus,
+.event-form select:focus{
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  background: var(--surface);
+}
+.event-form select{ cursor: pointer; }
+.event-form button{
+  height: 44px;
+  padding: 0 1.4rem;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: .88rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.event-form button:hover{ background: var(--primary-dark); transform: translateY(-1px); }
+
+/* --------------------------------- GRID ------------------------------------ */
+.agenda-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* -------------------------------- LISTA DE EVENTOS -------------------------- */
+.event-list{
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  max-height: 460px;
+  overflow-y: auto;
+}
+.event-list:empty::after{
+  content: "Nenhum compromisso por aqui.";
+  display: block;
+  padding: 1.4rem .8rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--ink-faint);
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border);
+}
+
+.event-item{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem;
+  padding: .85rem 1rem;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+}
+.event-item:hover{ transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+
+.event-category{
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  padding: .18rem .55rem;
+  border-radius: 999px;
+  margin-bottom: .35rem;
+}
+
+.event-item h4{
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .2rem;
+}
+.event-item small{
+  font-size: .76rem;
+  color: var(--ink-faint);
+}
+
+/* realizados: leve esmaecimento */
+#pastList .event-item{
+  border-left-color: var(--border);
+  opacity: .75;
+}
+#pastList .event-item h4{ color: var(--ink-soft); }
+
+.event-actions{ display: flex; align-items: center; gap: .4rem; flex: none; }
+.event-actions button{
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-size: .85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.event-actions button:hover{
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ============================== RESPONSIVO ==================================== */
+@media (max-width: 1024px){
+  .agenda-grid{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px){
+  .event-form{ grid-template-columns: 1fr; }
+  .event-form button{ width: 100%; }
+}

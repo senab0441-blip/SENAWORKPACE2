@@ -1,0 +1,145 @@
+/* ==========================================================================
+   SENA WORKSPACE — financeiro.css
+   Estilos específicos de financeiro.html (formulário de movimentação,
+   gráfico de distribuição e tabela de histórico)
+   ========================================================================== */
+
+/* ------------------------------ HEADER FIXO -------------------------------- */
+/* Reforça o comportamento fixo do header já definido em global.css,
+   garantindo que ele permaneça visível ao rolar esta página específica. */
+.header{
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+/* --------------------------------- GRID ------------------------------------ */
+.finance-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ------------------------------ FORM FINANCEIRO ----------------------------- */
+.finance-form{
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+.finance-form input,
+.finance-form select{
+  height: 44px;
+  padding: 0 .9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: .88rem;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.finance-form input:focus,
+.finance-form select:focus{
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  background: var(--surface);
+}
+.finance-form select{ cursor: pointer; }
+.finance-form button{
+  height: 44px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: .88rem;
+  border-radius: var(--radius-sm);
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.finance-form button:hover{ background: var(--primary-dark); transform: translateY(-1px); }
+
+/* --------------------------------- GRÁFICO ---------------------------------- */
+#financeChart{
+  max-height: 260px;
+  margin-inline: auto;
+}
+
+/* --------------------------------- TABELA ------------------------------------ */
+.table-container{
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.finance-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+.finance-table thead th{
+  text-align: left;
+  padding: .8rem 1rem;
+  background: var(--surface-soft);
+  color: var(--ink-faint);
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.finance-table tbody td{
+  padding: .8rem 1rem;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.finance-table tbody tr:last-child td{ border-bottom: none; }
+.finance-table tbody tr:hover{ background: var(--surface-soft); }
+
+.finance-table tbody td:nth-child(2){ text-transform: capitalize; }
+.finance-table tbody td:nth-child(3){ font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.finance-table tbody td:has(button){ text-align: right; }
+.finance-table tbody button{
+  padding: .4rem .85rem;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: 999px;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.finance-table tbody button:hover{ background: var(--danger); color: #fff; }
+
+.finance-table:has(tbody:empty)::after,
+.table-container:has(tbody:empty){
+  position: relative;
+}
+.finance-table tbody:empty::after{
+  content: "Nenhuma movimentação registrada ainda.";
+}
+
+/* fallback textual quando a tabela está vazia (linha placeholder via CSS) */
+.finance-table tbody:empty{
+  display: block;
+}
+.finance-table tbody:empty::before{
+  content: "Nenhuma movimentação registrada ainda.";
+  display: block;
+  padding: 1.4rem 1rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--ink-faint);
+}
+
+/* ============================== RESPONSIVO ==================================== */
+@media (max-width: 1024px){
+  .finance-grid{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px){
+  .finance-table{ font-size: .82rem; }
+  .finance-table thead th,
+  .finance-table tbody td{ padding: .65rem .7rem; }
+}

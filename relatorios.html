@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SENA Workspace | Relatórios</title>
+
+<meta name="description" content="Relatórios consolidados do SENA Workspace.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="relatorio.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- ==========================
+HEADER
+========================== -->
+
+<header class="header">
+
+    <div class="header-container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                S
+            </div>
+
+            <div class="logo-text">
+                <strong>SENA</strong>
+                <span>Workspace</span>
+            </div>
+
+        </a>
+
+        <nav class="main-nav">
+
+            <a href="index.html">
+                Dashboard
+            </a>
+
+            <a href="tarefas.html">
+                Tarefas
+            </a>
+
+            <a href="financeiro.html">
+                Financeiro
+            </a>
+
+            <a href="agenda.html">
+                Agenda
+            </a>
+
+            <a href="relatorio.html" class="active">
+                Relatórios
+            </a>
+
+        </nav>
+
+        <div class="user-avatar">
+            BS
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ==========================
+SIDEBAR
+========================== -->
+
+<aside class="sidebar">
+
+    <h3>Workspace</h3>
+
+    <ul>
+
+        <li>
+            <a href="index.html">
+                🏠 Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="tarefas.html">
+                ✅ Tarefas
+            </a>
+        </li>
+
+        <li>
+            <a href="financeiro.html">
+                💰 Financeiro
+            </a>
+        </li>
+
+        <li>
+            <a href="agenda.html">
+                📅 Agenda
+            </a>
+        </li>
+
+        <li>
+            <a href="relatorio.html" class="sidebar-active">
+                📊 Relatórios
+            </a>
+        </li>
+
+    </ul>
+
+</aside>
+
+<!-- ==========================
+MAIN
+========================== -->
+
+<main class="dashboard">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Relatórios
+            </h1>
+
+            <p>
+                Visão consolidada da sua produtividade, finanças e compromissos.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- MÉTRICAS -->
+
+    <section class="metrics">
+
+        <article class="metric-card">
+
+            <span class="metric-icon">
+                🎯
+            </span>
+
+            <h3>
+                Produtividade
+            </h3>
+
+            <strong id="reportProductivity">
+                0%
+            </strong>
+
+        </article>
+
+        <article class="metric-card">
+
+            <span class="metric-icon">
+                💰
+            </span>
+
+            <h3>
+                Saldo Atual
+            </h3>
+
+            <strong id="reportBalance" class="primary">
+                R$ 0,00
+            </strong>
+
+        </article>
+
+        <article class="metric-card">
+
+            <span class="metric-icon">
+                📅
+            </span>
+
+            <h3>
+                Compromissos
+            </h3>
+
+            <strong id="reportEvents">
+                0
+            </strong>
+
+        </article>
+
+        <article class="metric-card">
+
+            <span class="metric-icon">
+                ✅
+            </span>
+
+            <h3>
+                Tarefas Concluídas
+            </h3>
+
+            <strong id="reportTasksDone">
+                0
+            </strong>
+
+        </article>
+
+    </section>
+
+    <!-- GRÁFICOS -->
+
+    <section class="report-grid">
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <h2>
+                    Tarefas: Pendentes x Concluídas
+                </h2>
+
+            </div>
+
+            <canvas id="tasksChart"></canvas>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <h2>
+                    Receitas x Despesas
+                </h2>
+
+            </div>
+
+            <canvas id="financeReportChart"></canvas>
+
+        </div>
+
+    </section>
+
+    <!-- RESUMO -->
+
+    <section class="dashboard-card">
+
+        <div class="card-header">
+
+            <h2>
+                Resumo Geral
+            </h2>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="report-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Área</th>
+                        <th>Indicador</th>
+                        <th>Valor</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="reportTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ==========================
+FOOTER
+========================== -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <p>
+            © 2026 SENA Workspace
+        </p>
+
+        <span>
+            Desenvolvido por Bernardo Sena
+        </span>
+
+    </div>
+
+</footer>
+
+<!-- ==========================
+SCRIPT
+========================== -->
+
+<script>
+
+const tasks =
+JSON.parse(
+localStorage.getItem("sena_tasks")
+) || [];
+
+const finances =
+JSON.parse(
+localStorage.getItem("sena_finances")
+) || [];
+
+const events =
+JSON.parse(
+localStorage.getItem("sena_events")
+) || [];
+
+const completedTasks =
+tasks.filter(t => t.completed).length;
+
+const pendingTasks =
+tasks.length - completedTasks;
+
+const productivity =
+tasks.length
+? Math.round((completedTasks / tasks.length) * 100)
+: 0;
+
+const receitas =
+finances
+.filter(f => f.tipo === "receita")
+.reduce((acc, f) => acc + f.valor, 0);
+
+const despesas =
+finances
+.filter(f => f.tipo === "despesa")
+.reduce((acc, f) => acc + f.valor, 0);
+
+const saldo = receitas - despesas;
+
+document.getElementById(
+"reportProductivity"
+).textContent = productivity + "%";
+
+document.getElementById(
+"reportBalance"
+).textContent = "R$ " + saldo.toFixed(2);
+
+document.getElementById(
+"reportEvents"
+).textContent = events.length;
+
+document.getElementById(
+"reportTasksDone"
+).textContent = completedTasks;
+
+new Chart(
+document.getElementById("tasksChart"),
+{
+
+    type: "doughnut",
+
+    data: {
+
+        labels: ["Pendentes", "Concluídas"],
+
+        datasets: [{
+
+            data: [pendingTasks, completedTasks],
+
+            backgroundColor: ["#D97706", "#16A34A"]
+
+        }]
+
+    }
+
+});
+
+new Chart(
+document.getElementById("financeReportChart"),
+{
+
+    type: "bar",
+
+    data: {
+
+        labels: ["Receitas", "Despesas"],
+
+        datasets: [{
+
+            data: [receitas, despesas],
+
+            backgroundColor: ["#16A34A", "#DC2626"]
+
+        }]
+
+    },
+
+    options: {
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        }
+
+    }
+
+});
+
+const reportTable =
+document.getElementById("reportTable");
+
+const rows = [
+
+    ["Tarefas", "Total", tasks.length],
+    ["Tarefas", "Pendentes", pendingTasks],
+    ["Tarefas", "Concluídas", completedTasks],
+    ["Financeiro", "Receitas", "R$ " + receitas.toFixed(2)],
+    ["Financeiro", "Despesas", "R$ " + despesas.toFixed(2)],
+    ["Financeiro", "Saldo", "R$ " + saldo.toFixed(2)],
+    ["Agenda", "Compromissos", events.length]
+
+];
+
+rows.forEach(row => {
+
+    reportTable.innerHTML += `
+
+    <tr>
+
+        <td>${row[0]}</td>
+        <td>${row[1]}</td>
+        <td>${row[2]}</td>
+
+    </tr>
+
+    `;
+
+});
+
+</script>
+
+</body>
+</html>

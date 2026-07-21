@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SENA Workspace | Financeiro</title>
+
+<meta name="description" content="Controle financeiro inteligente do SENA Workspace">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="financeiro.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- =====================================
+HEADER
+===================================== -->
+
+<header class="header">
+
+    <div class="header-container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                S
+            </div>
+
+            <div class="logo-text">
+
+                <strong>SENA</strong>
+                <span>Workspace</span>
+
+            </div>
+
+        </a>
+
+        <nav class="main-nav">
+
+            <a href="index.html">
+                Dashboard
+            </a>
+
+            <a href="tarefas.html">
+                Tarefas
+            </a>
+
+            <a href="financeiro.html" class="active">
+                Financeiro
+            </a>
+
+            <a href="agenda.html">
+                Agenda
+            </a>
+
+            <a href="relatorios.html">
+                Relatórios
+            </a>
+
+        </nav>
+
+        <div class="user-avatar">
+            BS
+        </div>
+
+    </div>
+
+</header>
+
+<!-- =====================================
+SIDEBAR
+===================================== -->
+
+<aside class="sidebar">
+
+    <h3>Workspace</h3>
+
+    <ul>
+
+        <li>
+            <a href="index.html">
+                🏠 Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="tarefas.html">
+                ✅ Tarefas
+            </a>
+        </li>
+
+        <li>
+            <a href="financeiro.html">
+                💰 Financeiro
+            </a>
+        </li>
+
+        <li>
+            <a href="agenda.html">
+                📅 Agenda
+            </a>
+        </li>
+
+        <li>
+            <a href="relatorios.html">
+                📊 Relatórios
+            </a>
+        </li>
+
+    </ul>
+
+</aside>
+
+<!-- =====================================
+MAIN
+===================================== -->
+
+<main class="dashboard">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Controle Financeiro
+            </h1>
+
+            <p>
+
+                Gerencie receitas, despesas,
+                investimentos e acompanhe sua
+                evolução financeira em tempo real.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- KPIs -->
+
+    <section class="metrics">
+
+        <article class="metric-card">
+
+            <span class="metric-icon">
+                💵
+            </span>
+
+            <h3>
+                Receitas
+            </h3>
+
+            <strong
+            class="success"
+            id="receitas">
+
+                R$ 0,00
+
+            </strong>
+
+        </article>
+
+        <article class="metric-card">
+
+            <span class="metric-icon">
+                💳
+            </span>
+
+            <h3>
+                Despesas
+            </h3>
+
+            <strong
+            class="danger"
+            id="despesas">
+
+                R$ 0,00
+
+            </strong>
+
+        </article>
+
+        <article class="metric-card">
+
+            <span class="metric-icon">
+                📈
+            </span>
+
+            <h3>
+                Saldo
+            </h3>
+
+            <strong
+            class="primary"
+            id="saldo">
+
+                R$ 0,00
+
+            </strong>
+
+        </article>
+
+        <article class="metric-card">
+
+            <span class="metric-icon">
+                🎯
+            </span>
+
+            <h3>
+                Economia
+            </h3>
+
+            <strong id="economia">
+
+                0%
+
+            </strong>
+
+        </article>
+
+    </section>
+
+    <!-- GRID -->
+
+    <section class="finance-grid">
+
+        <!-- FORM -->
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <h2>
+                    Nova Movimentação
+                </h2>
+
+            </div>
+
+            <form
+            id="financeForm"
+            class="finance-form">
+
+                <input
+                type="text"
+                id="descricao"
+                placeholder="Descrição"
+                required>
+
+                <input
+                type="number"
+                id="valor"
+                placeholder="Valor"
+                required>
+
+                <select id="tipo">
+
+                    <option value="receita">
+                        Receita
+                    </option>
+
+                    <option value="despesa">
+                        Despesa
+                    </option>
+
+                </select>
+
+                <button type="submit">
+
+                    Adicionar
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- GRÁFICO -->
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <h2>
+                    Distribuição Financeira
+                </h2>
+
+            </div>
+
+            <canvas id="financeChart"></canvas>
+
+        </div>
+
+    </section>
+
+    <!-- HISTÓRICO -->
+
+    <section class="dashboard-card">
+
+        <div class="card-header">
+
+            <h2>
+                Histórico
+            </h2>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="finance-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Descrição</th>
+                        <th>Tipo</th>
+                        <th>Valor</th>
+                        <th>Ação</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="financeTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =====================================
+FOOTER
+===================================== -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <p>
+            © 2026 SENA Workspace
+        </p>
+
+        <span>
+            Desenvolvido por Bernardo Sena
+        </span>
+
+    </div>
+
+</footer>
+
+<!-- =====================================
+JAVASCRIPT
+===================================== -->
+
+<script>
+
+let finances =
+JSON.parse(
+localStorage.getItem("sena_finances")
+) || [];
+
+const form =
+document.getElementById(
+"financeForm"
+);
+
+const table =
+document.getElementById(
+"financeTable"
+);
+
+let chart;
+
+form.addEventListener(
+"submit",
+e => {
+
+    e.preventDefault();
+
+    const item = {
+
+        id:Date.now(),
+
+        descricao:
+        document.getElementById(
+        "descricao"
+        ).value,
+
+        valor:
+        Number(
+        document.getElementById(
+        "valor"
+        ).value
+        ),
+
+        tipo:
+        document.getElementById(
+        "tipo"
+        ).value
+
+    };
+
+    finances.push(item);
+
+    saveFinance();
+
+    form.reset();
+
+});
+
+function saveFinance(){
+
+    localStorage.setItem(
+
+        "sena_finances",
+
+        JSON.stringify(
+        finances
+        )
+
+    );
+
+    renderFinance();
+
+}
+
+function removeFinance(id){
+
+    finances =
+    finances.filter(
+
+        item =>
+        item.id !== id
+
+    );
+
+    saveFinance();
+
+}
+
+function renderFinance(){
+
+    table.innerHTML = "";
+
+    let receitas = 0;
+    let despesas = 0;
+
+    finances.forEach(item => {
+
+        if(item.tipo === "receita"){
+
+            receitas += item.valor;
+
+        }else{
+
+            despesas += item.valor;
+
+        }
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>
+                ${item.descricao}
+            </td>
+
+            <td>
+                ${item.tipo}
+            </td>
+
+            <td>
+                R$ ${item.valor.toFixed(2)}
+            </td>
+
+            <td>
+
+                <button
+                onclick="removeFinance(${item.id})">
+
+                    Excluir
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+    const saldo =
+    receitas - despesas;
+
+    document.getElementById(
+    "receitas"
+    ).textContent =
+    "R$ " +
+    receitas.toFixed(2);
+
+    document.getElementById(
+    "despesas"
+    ).textContent =
+    "R$ " +
+    despesas.toFixed(2);
+
+    document.getElementById(
+    "saldo"
+    ).textContent =
+    "R$ " +
+    saldo.toFixed(2);
+
+    const economia =
+    receitas > 0
+    ?
+    Math.round(
+    (saldo / receitas) * 100
+    )
+    :
+    0;
+
+    document.getElementById(
+    "economia"
+    ).textContent =
+    economia + "%";
+
+    updateChart(
+        receitas,
+        despesas
+    );
+
+}
+
+function updateChart(
+receitas,
+despesas
+){
+
+    const ctx =
+    document.getElementById(
+    "financeChart"
+    );
+
+    if(chart){
+
+        chart.destroy();
+
+    }
+
+    chart =
+    new Chart(ctx, {
+
+        type:"doughnut",
+
+        data:{
+
+            labels:[
+                "Receitas",
+                "Despesas"
+            ],
+
+            datasets:[{
+
+                data:[
+                    receitas,
+                    despesas
+                ],
+
+                backgroundColor:[
+                    "#22c55e",
+                    "#ef4444"
+                ]
+
+            }]
+
+        }
+
+    });
+
+}
+
+renderFinance();
+
+// Mantém esta aba sincronizada caso outra tela (Dashboard,
+// Relatórios, ou outra aba de Financeiro) altere os mesmos dados
+window.addEventListener("storage", (e) => {
+
+    if(e.key === "sena_finances"){
+
+        finances =
+        JSON.parse(
+        localStorage.getItem("sena_finances")
+        ) || [];
+
+        renderFinance();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

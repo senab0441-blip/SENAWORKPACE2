@@ -1,0 +1,151 @@
+/* ==========================================================================
+   SENA WORKSPACE — tarefas.css
+   Estilos específicos de tarefas.html (formulário de nova tarefa,
+   listas de pendentes/concluídas e itens de tarefa)
+   ========================================================================== */
+
+/* ------------------------------ HEADER FIXO -------------------------------- */
+/* Reforça o comportamento fixo do header já definido em global.css,
+   garantindo que ele permaneça visível ao rolar esta página específica. */
+.header{
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+/* ------------------------------ FORM DE TAREFA ---------------------------- */
+.task-form{
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: .8rem;
+  align-items: center;
+}
+.task-form input[type="text"],
+.task-form input[type="date"],
+.task-form select{
+  height: 44px;
+  padding: 0 .9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: .88rem;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.task-form input[type="text"]{ min-width: 220px; }
+.task-form input:focus,
+.task-form select:focus{
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  background: var(--surface);
+}
+.task-form button{
+  height: 44px;
+  padding: 0 1.4rem;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: .88rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.task-form button:hover{ background: var(--primary-dark); transform: translateY(-1px); }
+
+/* --------------------------------- GRID ------------------------------------ */
+.tasks-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* ------------------------------- LISTA DE TAREFAS --------------------------- */
+.task-list{
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  max-height: 460px;
+  overflow-y: auto;
+}
+.task-list:empty::after{
+  content: "Nenhuma tarefa por aqui.";
+  display: block;
+  padding: 1.4rem .8rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--ink-faint);
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border);
+}
+
+.task-item{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem;
+  padding: .85rem 1rem;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+}
+.task-item:hover{ transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--border); }
+
+.task-item h4{
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .2rem;
+}
+.task-item small{
+  font-size: .76rem;
+  color: var(--ink-faint);
+}
+
+/* concluídas: título riscado e leve esmaecimento */
+#completedList .task-item h4{
+  text-decoration: line-through;
+  color: var(--ink-faint);
+}
+#completedList .task-item{ background: var(--success-soft); border-color: transparent; }
+
+.task-actions{ display: flex; align-items: center; gap: .4rem; flex: none; }
+.task-actions button{
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-size: .85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.task-actions button:first-child:hover{
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+.task-actions button:last-child:hover{
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* --------- prioridade: cor de destaque na borda esquerda do item ---------- */
+.task-item{ border-left: 3px solid var(--border); }
+.task-item:has(small:-webkit-any(*)) {}
+
+/* fallback simples via atributo de dados não existe no HTML atual —
+   destaque neutro já cobre todos os casos sem quebrar o markup existente */
+
+/* ============================== RESPONSIVO ==================================== */
+@media (max-width: 900px){
+  .tasks-grid{ grid-template-columns: 1fr; }
+  .task-form{ grid-template-columns: 1fr; }
+  .task-form input[type="text"]{ min-width: 0; }
+  .task-form button{ width: 100%; }
+}

@@ -1,0 +1,67 @@
+/* ==========================================================================
+   SENA WORKSPACE — relatorio.css
+   Estilos específicos de relatorio.html (grid de gráficos e
+   tabela de resumo geral)
+   ========================================================================== */
+
+/* --------------------------------- GRID ------------------------------------ */
+.report-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* --------------------------------- GRÁFICOS ---------------------------------- */
+#tasksChart,
+#financeReportChart{
+  max-height: 260px;
+  margin-inline: auto;
+}
+
+/* --------------------------------- TABELA ------------------------------------ */
+.report-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+.report-table thead th{
+  text-align: left;
+  padding: .8rem 1rem;
+  background: var(--surface-soft);
+  color: var(--ink-faint);
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.report-table tbody td{
+  padding: .8rem 1rem;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.report-table tbody tr:last-child td{ border-bottom: none; }
+.report-table tbody tr:hover{ background: var(--surface-soft); }
+
+.report-table tbody td:first-child{
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+.report-table tbody td:last-child{
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================== RESPONSIVO ==================================== */
+@media (max-width: 1024px){
+  .report-grid{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px){
+  .report-table{ font-size: .82rem; }
+  .report-table thead th,
+  .report-table tbody td{ padding: .65rem .7rem; }
+}
